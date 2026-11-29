@@ -2,6 +2,7 @@ NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Werror -Wextra
 SRCS	= stack.c libft.c\
+		  numbers_list.c\
           simple_algo.c\
           compute_disorder.c\
 		  complex_algo.c\

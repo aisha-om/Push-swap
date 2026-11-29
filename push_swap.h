@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: aabufarw <aabufarw@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/23 20:55:53 by aabufarw         #+#    #+#              */
-/*   Updated: 2026/11/28 14:25:21 by aabufarw        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 20:55:53 by aabufarw          #+#    #+#             */
+/*   Updated: 2026/11/29 14:23:20 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,6 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 int		ft_strcmp(const char *s1, const char *s2);
 void	ft_lstclear(t_stack **lst);
 void	ft_lstadd_back_new(t_stack **lst, int content);
+void    *in_lst(int num, t_stack** lst);
+int		get_num(char **n);
 #endif
