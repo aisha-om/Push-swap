@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by aabufarw          #+#    #+#             */
-/*   Updated: 2026/11/29 14:23:20 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/11/29 14:43:25 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,5 +53,5 @@ int		ft_strcmp(const char *s1, const char *s2);
 void	ft_lstclear(t_stack **lst);
 void	ft_lstadd_back_new(t_stack **lst, int content);
 void    *in_lst(int num, t_stack** lst);
-int		get_num(char **n);
+int		get_nums(char **n, t_stack** lst);
 #endif
