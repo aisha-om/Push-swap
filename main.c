@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:56:13 by reabdall          #+#    #+#             */
-/*   Updated: 2026/11/29 14:57:33 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:48:04 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,9 +90,10 @@ int main(int argc, char *argv[])
             show_error_msg();
             return (-1);
         }
-        
+        nums = NULL;
         if (argv[i] && get_nums(**(argv+i), nums) == -1)
         {
+            ft_lstclear(nums);
             show_error_msg();
             return (-1);
         }

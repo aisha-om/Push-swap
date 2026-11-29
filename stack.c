@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   stack.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: aabufarw <aabufarw@student.42.fr>         #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 12:35:14 by aabufarw         #+#    #+#              */
-/*   Updated: 2026/11/28 14:19:16 by aabufarw        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   stack.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 12:35:14 by aabufarw          #+#    #+#             */
+/*   Updated: 2026/11/29 16:44:14 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,19 @@ static t_stack	*ft_lstlast(t_stack *lst)
 	return (lst);
 }
 
+t_stack	*ft_new_lst(int value, int i)
+{
+	t_stack	*new;
+
+	new = (t_stack *) malloc(sizeof(t_stack));
+	if (!new)
+		return (NULL);
+	new->value = value;
+	new->index = i;
+	new->prev = NULL;
+	new->next = NULL;
+	return (new);
+}
 void	ft_lstadd_back_new(t_stack **lst, int content)
 {
 	t_stack	*new;
@@ -30,7 +43,7 @@ void	ft_lstadd_back_new(t_stack **lst, int content)
 		return ;
 	new = (t_stack *) malloc(sizeof(t_stack));
 	if (!new)
-		return (NULL);
+		return ;
 	new->value = content;
 	new->next = NULL;
 	if (!*lst)

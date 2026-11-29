@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 14:09:26 by reabdall          #+#    #+#             */
-/*   Updated: 2026/11/29 14:50:18 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:49:05 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,14 @@ void    *in_lst(int num, t_stack** lst)
         while (last)
         {
             if (last->value == num)
-            {
-                clear_lst(lst);// or any equivelant function
                 return (NULL);
-            }
             last = last->next;
         }
-        index = last->index + 1;
+        index += last->index;
     }
-    new = new_lst(num, index);
-    last->next = new;//check for NULL
+    new = ft_new_lst(num, index);
+    if (last)
+        last->next = new;//check for NULL
     new->prev = last;
     return(lst);
 }
@@ -46,6 +44,7 @@ int	get_nums(char **n, t_stack** lst)
     int s;
     int num;
 
+    i = 0;
 	while (n[i])
 	{
 		num = 0;
@@ -61,7 +60,6 @@ int	get_nums(char **n, t_stack** lst)
 			num = num * 10 + (n[i][j] - '0');
 			j++;
 		}
-		// handle num
 		if(! in_lst(s * num, lst))
             return(-1);
 		if (n[i][j] == ' ')
