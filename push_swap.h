@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 15:54:11 by  aabufarw        ###   ########.fr       */
+/*   Updated: 2026/11/30 16:32:01 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ typedef struct s_bench
 	int		total;
 	char	*algo;
 	float	disorder;
-	char	*complexity;
 }	t_bench;
 
 float	compute_disorder(t_stack **a);

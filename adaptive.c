@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   adaptive.c                                        :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/25 12:09:29 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/25 22:28:31 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   adaptive.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 12:09:29 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/11/30 16:31:05 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,17 +38,17 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	if (bench->disorder < 0.2f)
 	{
-		bench->complexity = " (O(n²))";
+		bench->algo = "Adaptive / (O(n²))";
 		simple_sort(a, b, bench);
 	}
 	else if (bench->disorder < 0.5f)
 	{
-		bench->complexity = "O(n * (√n))";
+		bench->algo = "Adaptive / O(n√n)";
 		medium_sort(a, b, size, bench);
 	}
 	else
 	{
-		bench->complexity = "O(n log n)";
+		bench->algo = "Adaptive / O(nlogn)";
 		complex_sort(a, b, bench);
 	}
 }

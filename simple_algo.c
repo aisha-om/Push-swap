@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 13:48:31 by  aabufarw        ###   ########.fr       */
+/*   Updated: 2026/11/30 16:25:10 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static void	move_min(t_stack **a, int pos, t_bench *bench)
 	int	size;
 	int	moves;
 
+	count->algo = "Simple / O(n^2)";
 	size = stack_size(*a);
 	if (pos <= size / 2)
 	{
