@@ -130,18 +130,13 @@ $$
 
 ## Contributions & Team Collaboration
 
-Development was tracked in GitHub across **22 commits** pushed to `main` by both Git contributors (`<aabufarw>` and `<reabdall>`):
+Development was tracked in GitHub across pushed to `main` by both Git contributors (`<aabufarw>` and `<reabdall>`):
 
-* **`<aabufarw>` (Git Author — commits):**
+* **`<aabufarw>` :**
 
 
-  * Built the sorting modules (`simple_sort`, `medium_sort`, `complex_sort`), adaptive disorder ratio selection.
-  * Implemented the stack linked-list structure, primitive operations (`sa`, `sb`, `ss`, `pa`, `pb` )
+* **`<reabdall>` :**
 
-* **`<reabdall>` (Git Author —   commits):**
-
-  * (`ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`)
-  * data paring and benchmark flags .
 
 ## Resources
 
