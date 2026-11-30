@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 16:45:58 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 20:09:23 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/01 00:37:00 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static int	chunk_size(int n)
 	return (i);
 }
 
-static void	push_chunk(t_stack **a, t_stack **b, int low, int size)
+static void	push_chunk(t_stack **a, t_stack **b, int low, int size, t_bench *bench)
 {
 	int	index;
 	int	count;
@@ -37,13 +37,13 @@ static void	push_chunk(t_stack **a, t_stack **b, int low, int size)
 		index = (*a)->index;
 		if (index >= low && index < low + size)
 		{
-			// Push B
+			pb(a, b, bench);
 			if (index < low + size / 2)
-				// Rotate B
+				rb(b, bench);
 			count++;
 		}
 		else
-			// Rotate A
+			ra(a, bench);
 	}
 }
 
@@ -60,13 +60,13 @@ static int	find_position(t_stack *stack, int index)
 	return (pos);
 }
 
-static void	move_to_top(t_stack **b, int pos, int len)
+static void	move_to_top(t_stack **b, int pos, int len, t_bench *bench)
 {
 	if (pos <= len / 2)
 	{
 		while (pos > 0)
 		{
-			// Rotate B
+			rb(b, bench);
 			pos--;
 		}
 	}
@@ -86,7 +86,7 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
 	int	low;
 	int	count;
 
-	bench->algo = "medium / O(n√n)";
+	bench->algo = "Adaptive / O(n√n)";
 	if (n <= 1)
 		return ;
 	size = chunk_size(n);
@@ -96,13 +96,13 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
 		count = size;
 		if (low + size > n)
 			count = n - low;
-		push_chunk(a, b, low, count);
+		push_chunk(a, b, low, count, bench);
 		low += count;
 	}
 	while (n > 0)
 	{
-		move_to_top(b, find_position(*b, n - 1), n);
-		// Push A
+		move_to_top(b, find_position(*b, n - 1), n, bench);
+		pa(a, b, bench);
 		n--;
 	}
 }

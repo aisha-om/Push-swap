@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 17:45:51 by reabdall         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/23 20:55:53 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/01 01:07:05 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_bench
 
 float	compute_disorder(t_stack **a);
 int		stack_size(t_stack *stack);
-void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
+void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, char *flag);
 void	simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench);
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -63,4 +63,5 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench);
 void	rb(t_stack **b, t_bench *bench);
 void	ra(t_stack **a, t_bench *bench);
 void	rr(t_stack **a, t_stack **b, t_bench *bench);
+void	ft_bzero(void *s, size_t n);
 #endif

@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:44:59 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 17:26:50 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 20:39:59 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static int	swap(t_stack **swp)
 	t_stack	*second;
 
 	if (!*swp || !(*swp)->next)
-		return ;
+		return (0);
 	first = *swp;
 	second = (*swp)->next;
 	*swp = second;
