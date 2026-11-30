@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:34:39 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 16:00:40 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 17:30:24 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	push(t_stack **src, t_stack **dst)
 void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
 	push(b, a);
-	write(1, "pa\n", 3);
+	ft_printf("pa\n");
 	bench->pa++;
 	bench->total++;
 }
@@ -39,7 +39,7 @@ void	pa(t_stack **a, t_stack **b, t_bench *bench)
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
 	push(a, b);
-	write(1, "pb\n", 3);
+	ft_printf("pb\n");
 	bench->pb++;
 	bench->total++;
 }

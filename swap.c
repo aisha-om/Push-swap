@@ -6,13 +6,13 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:44:59 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 16:20:38 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 17:26:50 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	swap(t_stack **swp)
+static int	swap(t_stack **swp)
 {
 	t_stack	*first;
 	t_stack	*second;
@@ -28,29 +28,32 @@ static void	swap(t_stack **swp)
 	first->prev = second;
 	if (first->next)
 		first->next->prev = first;
+	return (1);
 }
 
 void	sa(t_stack **a, t_bench *bench)
 {
-	swap(a);
-	write(1, "sa\n", 3);
+	if (!swap(a))
+		return ;
+	ft_printf("ss\n");
 	bench->sa++;
 	bench->total++;
 }
 
 void	sb(t_stack **b, t_bench *bench)
 {
-	swap(b);
-	write(1, "sb\n", 3);
+	if (!swap(b))
+		return ;
+	ft_printf("sb\n");
 	bench->sb++;
 	bench->total++;
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
-	swap(a);
-	swap(b);
-	write(1, "ss\n", 3);
+	if (!swap(a) && !swap(b))
+		return ;
+	ft_printf("ss\n");
 	bench->ss++;
 	bench->total++;
 }

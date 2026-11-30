@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 16:32:01 by  aabufarw        ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/23 20:55:53 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/11/30 17:33:56 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,4 +59,7 @@ void	sb(t_stack **b, t_bench *bench);
 void	ss(t_stack **a, t_stack **b, t_bench *bench);
 void	pa(t_stack **a, t_stack **b, t_bench *bench);
 void	pb(t_stack **a, t_stack **b, t_bench *bench);
+void	rb(t_stack **b, t_bench *bench);
+void	ra(t_stack **a, t_bench *bench);
+void	rr(t_stack **a, t_stack **b, t_bench *bench);
 #endif
