@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 13:51:37 by  aabufarw        ###   ########.fr       */
+/*   Updated: 2026/11/30 15:54:11 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
+
 typedef struct s_bench
 {
 	int		sa;
@@ -54,5 +55,9 @@ void	ft_lstclear(t_stack **lst);
 void	*in_lst(int num, t_stack **lst);
 int		get_nums(char **n, t_stack **lst);
 int		stack_sorted(t_stack *stack);
-
+void	sa(t_stack **a, t_bench *bench);
+void	sb(t_stack **b, t_bench *bench);
+void	ss(t_stack **a, t_stack **b, t_bench *bench);
+void	pa(t_stack **a, t_stack **b, t_bench *bench);
+void	pb(t_stack **a, t_stack **b, t_bench *bench);
 #endif

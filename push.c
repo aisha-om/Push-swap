@@ -6,13 +6,13 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:34:39 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 15:36:56 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 16:00:40 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	push(t_stack **src, t_stack **dst)
+static void	push(t_stack **src, t_stack **dst)
 {
 	t_stack	*tmp;
 
