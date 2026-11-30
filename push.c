@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	push(t_stack **src, t_stack **dst)
+static void	push(t_stack **src, t_stack **dst)
 {
 	t_stack	*tmp;
 
@@ -31,15 +31,23 @@ void	push(t_stack **src, t_stack **dst)
 void	pa(t_stack **a, t_stack **b, t_bench *bench)
 {
 	push(b, a);
-	write(1, "pa\n", 3);
-	bench->pa++;
-	bench->total++;
+	if (bench)
+	{
+		bench->pa++;
+		bench->total++;
+	}
+	else
+		write(1, "pa\n", 3);
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
 {
 	push(a, b);
+	if (bench)
+	{
+		bench->pb++;
+		bench->total++;
+	}
+	else
 	write(1, "pb\n", 3);
-	bench->pb++;
-	bench->total++;
 }
