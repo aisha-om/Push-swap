@@ -4,6 +4,9 @@ CFLAGS	= -Wall -Werror -Wextra
 SRCS	= stack.c libft.c\
 		  push.c\
 		  numbers_list.c\
+		  swap.c\
+		  rotate.c\
+		  push.c\
           simple_algo.c\
           compute_disorder.c\
 		  complex_algo.c\

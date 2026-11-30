@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 17:09:35 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/25 20:55:13 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 20:08:38 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	int	bits;
 	int	i;
 
-	bench->algo = "Complex Sort";
+	bench->algo = "complex / O(n log n)";
 	size = stack_size(*a);
 	if (size <= 1)
 		return ;

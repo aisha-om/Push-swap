@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 16:45:58 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/25 20:53:07 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 20:09:23 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
 	int	low;
 	int	count;
 
-	bench->algo = "Medium Sort";
+	bench->algo = "medium / O(n√n)";
 	if (n <= 1)
 		return ;
 	size = chunk_size(n);
