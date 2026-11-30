@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   simple_algo.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/23 21:24:21 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/25 20:55:36 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   simple_algo.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/11/30 13:48:31 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ static t_stack	*find_min(t_stack *a)
 {
 	t_stack	*min;
 
+	if (!a)
+		return (NULL);
 	min = a;
 	while (a)
 	{
@@ -31,7 +33,7 @@ static int	min_position(t_stack *a, t_stack *min)
 	int	pos;
 
 	pos = 0;
-	while (a != min)
+	while (a && a != min)
 	{
 		pos++;
 		a = a->next;
@@ -39,40 +41,43 @@ static int	min_position(t_stack *a, t_stack *min)
 	return (pos);
 }
 
-static void	move_min(t_stack **a, int pos)
+static void	move_min(t_stack **a, int pos, t_bench *bench)
 {
 	int	size;
+	int	moves;
 
 	size = stack_size(*a);
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			// ra
-		;
+			ra(a, bench);
 	}
 	else
 	{
-		pos = size - pos;
-		while (pos-- > 0)
-			// rra
-		;
+		moves = size - pos;
+		while (moves-- > 0)
+			rra(a, bench);
 	}
 }
 
 void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
 	t_stack	*min;
-	int		pos;
+	int		size;
 
-	bench->algo = "Simple Sort";
-	while (*a)
+	if (!a || !*a || !b)
+		return ;
+	size = stack_size(*a);
+	if (size <= 1 || stack_sorted(*a))
+		return ;
+	while (stack_size(*a) > 2)
 	{
 		min = find_min(*a);
-		pos = min_position(*a, min);
-		move_min(a, pos);
-		// pb
+		move_min(a, min_position(*a, min), bench);
+		pb(a, b, bench);
 	}
+	if ((*a)->next && (*a)->index > (*a)->next->index)
+		sa(a, bench);
 	while (*b)
-		// pa
-	;
+		pa(a, b, bench);
 }

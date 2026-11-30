@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/28 12:35:14 by aabufarw          #+#    #+#             */
-/*   Updated: 2026/11/29 16:44:14 by reabdall         ###   ########.fr       */
+/*   Created: 2026/11/28 12:35:14 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/11/30 13:51:04 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,30 +34,6 @@ t_stack	*ft_new_lst(int value, int i)
 	new->next = NULL;
 	return (new);
 }
-void	ft_lstadd_back_new(t_stack **lst, int content)
-{
-	t_stack	*new;
-	t_stack	*last;
-
-	if (!lst)
-		return ;
-	new = (t_stack *) malloc(sizeof(t_stack));
-	if (!new)
-		return ;
-	new->value = content;
-	new->next = NULL;
-	if (!*lst)
-	{
-		new->prev = NULL;
-		new->index = 0;
-		*lst = new;
-		return ;
-	}
-	last = ft_lstlast(*lst);
-	last->next = new;
-	new->prev = last;
-	new->index = last->index + 1;
-}
 
 void	ft_lstclear(t_stack **lst)
 {
@@ -76,4 +52,18 @@ void	ft_lstclear(t_stack **lst)
 		current = next;
 	}
 	*lst = NULL;
+}
+
+int	stack_sorted(t_stack *stack)
+{
+	if (!stack)
+		return (1);
+	while (stack->next)
+	{
+		if (stack->value < stack->next->value)
+			stack = stack->next;
+		else
+			return (0);
+	}
+	return (1);
 }

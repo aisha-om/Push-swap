@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 20:55:53 by aabufarw          #+#    #+#             */
-/*   Updated: 2026/11/29 14:43:25 by reabdall         ###   ########.fr       */
+/*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/11/30 13:51:37 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,8 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench);
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 int		ft_strcmp(const char *s1, const char *s2);
 void	ft_lstclear(t_stack **lst);
-void	ft_lstadd_back_new(t_stack **lst, int content);
-void    *in_lst(int num, t_stack** lst);
-int		get_nums(char **n, t_stack** lst);
+void	*in_lst(int num, t_stack **lst);
+int		get_nums(char **n, t_stack **lst);
+int		stack_sorted(t_stack *stack);
+
 #endif
