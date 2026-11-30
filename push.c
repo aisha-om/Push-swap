@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:34:39 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 15:36:56 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/11/30 17:30:24 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	pa(t_stack **a, t_stack **b, t_bench *bench)
 		bench->total++;
 	}
 	else
-		write(1, "pa\n", 3);
+		ft_printf("pa\n");
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
@@ -49,5 +49,5 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench)
 		bench->total++;
 	}
 	else
-	write(1, "pb\n", 3);
+		ft_printf("pb\n");
 }

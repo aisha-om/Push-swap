@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 16:13:57 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:45:51 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }	t_stack;
+
 typedef struct s_bench
 {
 	int		sa;
@@ -40,11 +41,8 @@ typedef struct s_bench
 	int		total;
 	char	*algo;
 	float	disorder;
-	char	*complexity;
 }	t_bench;
 
-void	pa(t_stack **a, t_stack **b, t_bench *bench);
-void	pb(t_stack **a, t_stack **b, t_bench *bench);
 float	compute_disorder(t_stack **a);
 int		stack_size(t_stack *stack);
 void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -57,5 +55,12 @@ void	ft_lstclear(t_stack **lst);
 void	*in_lst(int num, t_stack **lst);
 int		get_nums(char **n, t_stack **lst);
 int		stack_sorted(t_stack *stack);
-
+void	sa(t_stack **a, t_bench *bench);
+void	sb(t_stack **b, t_bench *bench);
+void	ss(t_stack **a, t_stack **b, t_bench *bench);
+void	pa(t_stack **a, t_stack **b, t_bench *bench);
+void	pb(t_stack **a, t_stack **b, t_bench *bench);
+void	rb(t_stack **b, t_bench *bench);
+void	ra(t_stack **a, t_bench *bench);
+void	rr(t_stack **a, t_stack **b, t_bench *bench);
 #endif
