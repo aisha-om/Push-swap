@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/30 13:51:37 by  aabufarw        ###   ########.fr       */
+/*   Updated: 2026/11/30 16:13:57 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ typedef struct s_bench
 	char	*complexity;
 }	t_bench;
 
+void	pa(t_stack **a, t_stack **b, t_bench *bench);
+void	pb(t_stack **a, t_stack **b, t_bench *bench);
 float	compute_disorder(t_stack **a);
 int		stack_size(t_stack *stack);
 void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -50,6 +52,7 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench);
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 int		ft_strcmp(const char *s1, const char *s2);
+t_stack	*ft_new_lst(int value, int i);
 void	ft_lstclear(t_stack **lst);
 void	*in_lst(int num, t_stack **lst);
 int		get_nums(char **n, t_stack **lst);
