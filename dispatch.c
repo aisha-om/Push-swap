@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:07:00 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/01 14:19:29 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:31:07 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ void	dispatch_bench(char type, t_stack **a)
 		bench->algo = "Simple / O(n²)";
 		simple_sort(a, &b, &bench);
 	}
+	output(bench);
 }
 
 void	dispatch(int bench, char type, t_stack **nums)
