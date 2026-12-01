@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/01 14:33:42 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/01 16:40:42 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench);
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
 int		ft_strcmp(const char *s1, const char *s2);
 t_stack	*ft_new_lst(int value, int i);
+t_stack	*ft_lstlast(t_stack *lst);
 void	ft_lstclear(t_stack **lst);
 void	*in_lst(int num, t_stack **lst);
 int		get_nums(char **n, t_stack **lst);
