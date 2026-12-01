@@ -6,6 +6,7 @@ SRCS	= stack.c libft.c\
 		  numbers_list.c\
 		  swap.c\
 		  rotate.c\
+		  reverse-rotate.c\
           simple_algo.c\
           compute_disorder.c\
 		  complex_algo.c\

@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:01:53 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/01 17:09:00 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:12:23 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void reverse_rotate(t_stack **r)
     if (!r || !*r)
 		return ;
     first = *r ;
-    last = ft_lstlast(r);
+    last = ft_lstlast(*r);
     if (last && first != last)
     {
         temp = last->prev;
