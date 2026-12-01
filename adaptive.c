@@ -27,31 +27,26 @@ int	stack_size(t_stack *stack)
 	return (count);
 }
 
-void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, char *flag)
+void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-	int	size;
+	int		size;
+	float	disorder;
 
 	size = stack_size(*a);
-	if (flag)
-		if (stack_sorted(*a))
+	if (stack_sorted(*a))
 		return ;
-	if (flag && !ft_strcmp(flag, "--simple"))
-		simple_sort(a, b, bench);
-	else if (flag && !ft_strcmp(flag, "--medium"))
-		medium_sort(a, b, size, bench);
-	else if (flag && !ft_strcmp(flag, "--complex"))
-		complex_sort(a, b, bench);
-	else
+	disorder = compute_disorder(a);
+	if (bench)
 	{
 		bench->algo = "Adaptive / (O(n²))";
-		bench->disorder = compute_disorder(a);
-		if (size <= 1 || bench->disorder == 0.0f)
-			return ;
-		if (bench->disorder < 0.2f)
-			simple_sort(a, b, bench);
-		else if (bench->disorder < 0.5f)
-			medium_sort(a, b, size, bench);
-		else
-			complex_sort(a, b, bench);
+		bench->disorder = disorder;
 	}
+	if (size <= 1 || disorder == 0.0f)
+		return ;
+	if (disorder < 0.2f)
+		simple_sort(a, b, bench);
+	else if (disorder < 0.5f)
+		medium_sort(a, b, size, bench);
+	else
+		complex_sort(a, b, bench);
 }

@@ -1,0 +1,65 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   dispatch.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 14:07:00 by reabdall          #+#    #+#             */
+/*   Updated: 2026/12/01 16:33:30 by reabdall         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+/* those are suggestion in how to dispatch algoes it use the old adaptive */
+
+static void	dispatch_terminal(char type, t_stack **a)
+{
+	t_stack	*b;
+
+	b = NULL;
+	if (type == 'a')
+		adaptive_sort(a, &b, NULL);
+	else if (type == 'c')
+		complex_sort(a, &b, NULL);
+	else if (type == 'm')
+		medium_sort(a, &b, stack_size(*a), NULL);
+	else if (type == 's')
+		simple_sort(a, &b, NULL);
+}
+
+static void	dispatch_bench(char type, t_stack **a)
+{
+	t_bench	bench;
+	t_stack	*b;
+
+	b = NULL;
+	ft_bzero(&bench, sizeof(t_bench));
+	if (type == 'a')
+		adaptive_sort(a, &b, &bench);
+	else if (type == 'c')
+	{
+		bench.algo = "Complex / O(n log n)";
+		complex_sort(a, &b, &bench);
+	}
+	else if (type == 'm')
+	{
+		bench.algo = "Medium / O(n√n) )";
+		medium_sort(a, &b, stack_size(*a), &bench);
+	}
+	else if (type == 's')
+	{
+		bench.algo = "Simple / O(n²)";
+		simple_sort(a, &b, &bench);
+	}
+	output(&bench);
+}
+
+void	dispatch(int bench, char type, t_stack **nums)
+{
+	if (bench)
+		dispatch_bench(type, nums);
+	else
+		dispatch_terminal(type, nums);
+	ft_lstclear(nums);
+}

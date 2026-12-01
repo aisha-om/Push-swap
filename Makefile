@@ -13,6 +13,7 @@ SRCS	= stack.c libft.c\
 		  medium_algo.c\
 		  adaptive.c\
 		  bench.c\
+		  dispatch.c\
 		  main.c
 
 OBJS	= ${SRCS:%.c=%.o}

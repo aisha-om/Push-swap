@@ -17,7 +17,7 @@ void	output(t_bench *bench)
 	int	disorder_deci;
 	int	disorder_int;
 
-	disorder_deci = (int)(bench->disorder * 10000) % 100;
+	disorder_deci = (int)(bench->disorder * 100);
 	disorder_int = (int)(bench->disorder * 10000 - disorder_deci) % 10000;
 	ft_printf("[bench] disorder:  %d.%d%%\n", disorder_int, disorder_int);
 	ft_printf("[bench] strategy:  %s\n", bench->algo);

@@ -45,7 +45,7 @@ typedef struct s_bench
 
 float	compute_disorder(t_stack **a);
 int		stack_size(t_stack *stack);
-void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, char *flag);
+void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench);
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench);
@@ -64,6 +64,11 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench);
 void	rb(t_stack **b, t_bench *bench);
 void	ra(t_stack **a, t_bench *bench);
 void	rr(t_stack **a, t_stack **b, t_bench *bench);
+void	rra(t_stack **a, t_bench *bench);
+void	rrb(t_stack **b, t_bench *bench);
+void	rrr(t_stack **a, t_stack **b, t_bench *bench);
 void	ft_bzero(void *s, size_t n);
 void	output(t_bench *bench);
+void	dispatch(int bench, char type, t_stack **a);
+
 #endif

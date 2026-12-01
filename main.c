@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/24 16:56:13 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 01:14:01 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main-o.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/24 16:56:13 by reabdall          #+#    #+#             */
+/*   Updated: 2026/12/01 14:15:07 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,55 +17,69 @@ void	show_error_msg(void)
 	write(2, "Error\n", 6);
 }
 
-char	*check_flag(char **argv, int *i, int *bench)
+char	check_flag(char **argv, int *i, int *bench)
 {
-	char	*ch;
-	int		is_flag;
+	char	ch;
 
-	is_flag = argv[*i][1] == '-' && argv[*i][2] == '-';
-	if (is_flag && ft_strcmp(argv[*i], "--bench"))
+	ch = 'a';
+	if (ft_strcmp(argv[*i], "--bench") == 0)
 	{
 		*bench = 1;
 		(*i)++;
 	}
-	else
-		ch = argv[*i];
+	if (argv[*i] && argv[*i][1] == '-' && argv[*i][0] == '-')
+	{
+		if (ft_strcmp(argv[*i], "--complex") == 0)
+			ch = 'c';
+		else if (ft_strcmp(argv[*i], "--medium") == 0)
+			ch = 'm';
+		else if (ft_strcmp(argv[*i], "--simple") == 0)
+			ch = 's';
+		else if (ft_strcmp(argv[*i], "--adaptive") == 0)
+			ch = 'a';
+		else
+			ch = 0;
+		(*i)++;
+	}
 	return (ch);
 }
+/* this function to test lst work*/
+
+// void	print_nums(t_stack *lst)
+// {
+// 	while (lst)
+// 	{
+// 		ft_printf("%d (index: %d)\n", lst->value, lst->index);
+// 		lst = lst->next;
+// 	}
+// }
 
 int	main(int argc, char *argv[])
 {
-	t_stack	*a;
-	t_stack	*b;
-	t_bench	count;
-
-	a = NULL;
-	b = NULL;
 	int		i;
-	int		bench;
-	char	*type;
+	int		is_bench;
+	char	type;
+	t_stack	*nums;
 
 	i = 1;
-	bench = 0;
-	ft_bzero(&bench, sizeof(t_bench));
+	is_bench = 0;
 	if (argc > i)
 	{
-		type = check_flag(argv, &i, &bench);
+		type = check_flag(argv, &i, &is_bench);
 		if (!type)
 		{
 			show_error_msg();
 			return (-1);
 		}
-		if (argv[i] && get_nums((argv + i), &a) == -1)
+		nums = NULL;
+		if (argv[i] && get_nums(argv + i, &nums) == -1)
 		{
-			ft_lstclear(&a);
+			ft_lstclear(&nums);
 			show_error_msg();
 			return (-1);
 		}
+		// print_nums(nums);
+		dispatch(is_bench, type, &nums);
 	}
-	else
-		return (0);
-	adaptive_sort(&a, &b, &count, type);
-	ft_lstclear(&a);
 	return (0);
 }
