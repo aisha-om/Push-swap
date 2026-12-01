@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/23 20:55:53 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 01:21:13 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/01 14:33:42 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,5 @@ void	rb(t_stack **b, t_bench *bench);
 void	ra(t_stack **a, t_bench *bench);
 void	rr(t_stack **a, t_stack **b, t_bench *bench);
 void	ft_bzero(void *s, size_t n);
+void	output(t_bench *bench);
 #endif
