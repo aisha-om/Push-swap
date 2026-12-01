@@ -36,7 +36,10 @@ static void	dispatch_bench(char type, t_stack **a)
 	b = NULL;
 	ft_bzero(&bench, sizeof(t_bench));
 	if (type == 'a')
+	{
+		bench.algo = "Adaptive / (O(n²))";
 		adaptive_sort(a, &b, &bench);
+	}
 	else if (type == 'c')
 	{
 		bench.algo = "Complex / O(n log n)";

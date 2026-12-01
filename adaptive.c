@@ -33,20 +33,25 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
 	float	disorder;
 
 	size = stack_size(*a);
-	if (stack_sorted(*a))
-		return ;
 	disorder = compute_disorder(a);
 	if (bench)
-	{
-		bench->algo = "Adaptive / (O(n²))";
 		bench->disorder = disorder;
-	}
-	if (size <= 1 || disorder == 0.0f)
+	if (size <= 1 || disorder == 0.0f)// isn't the same as sorted stack?! so I removed this:stack_sorted(*a)
 		return ;
 	if (disorder < 0.2f)
+	{
 		simple_sort(a, b, bench);
+	}
 	else if (disorder < 0.5f)
+	{
+		if (bench)
+			bench->algo = "Adaptive / O(n√n)";
 		medium_sort(a, b, size, bench);
+	}
 	else
+	{
+		if (bench)
+			bench->algo = "Adaptive / O(nlogn)";
 		complex_sort(a, b, bench);
+	}
 }
