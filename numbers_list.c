@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   numbers_list.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/29 14:09:26 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 00:53:07 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   numbers_list.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 14:09:26 by reabdall          #+#    #+#             */
+/*   Updated: 2026/12/01 13:47:41 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,50 +20,60 @@ void	*in_lst(int num, t_stack **lst)
 
 	last = *lst;
 	index = 0;
-	while (last)
+	if (last)
 	{
+		while (last->next)
+		{
+			if (last->value == num)
+				return (NULL);
+			last = last->next;
+		}
 		if (last->value == num)
 			return (NULL);
 		index = last->index + 1;
-		last = last->next;
 	}
 	new = ft_new_lst(num, index);
-	if (!new)
-		return (NULL);
-	if (!last)
-		*lst = new;
-	else
-	{
+	new->prev = last;
+	if (last)
 		last->next = new;
-		new->prev = last;
+	else
+		*lst = new;
+	return (lst);
+}
+
+int	parse_num(char *arg, int *j, int *num)
+{
+	int	s;
+
+	s = 1;
+	if (arg[*j] == '-')
+	{
+		(*j)++;
+		s = -1;
 	}
-	return (new);
+	while (arg[*j] && arg[*j] != ' ')
+	{
+		if (arg[*j] < '0' || arg[*j] > '9')
+			return (-1);
+		*num = *num * 10 + (arg[*j] - '0');
+		(*j)++;
+	}
+	*num *= s;
+	return (0);
 }
 
 int	get_nums(char **n, t_stack **lst)
 {
 	int	j;
 	int	i;
-	int	s;
 	int	num;
 
 	i = 0;
+	j = 0;
 	while (n[i])
 	{
 		num = 0;
-		if (n[i][j] == '-')
-		{
-			j++;
-			s = -1;
-		}
-		while (n[i][j] && n[i][j] != ' ')
-		{
-			if (n[i][j] < '0' || n[i][j] > '9')
-				return (-1);
-			num = num * 10 + (n[i][j] - '0');
-			j++;
-		}
-		if (!in_lst(s * num, lst))
+		if (parse_num(n[i], &j, &num) == -1 || !in_lst(num, lst))
 			return (-1);
 		if (n[i][j] == ' ')
 			j++;
@@ -72,7 +82,6 @@ int	get_nums(char **n, t_stack **lst)
 			i++;
 			j = 0;
 		}
-		s = 1;
 	}
 	return (0);
 }
