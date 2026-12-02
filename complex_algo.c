@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   complex_algo.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/25 17:09:35 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 00:37:43 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   complex_algo.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 17:09:35 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/02 14:12:58 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	get_max_bits(int size)
 	return (bits);
 }
 
-static void	sort_bit(t_stack **a, t_stack **b, int bit, int size)
+static void	sort_bit(t_stack **a, t_stack **b, int bit, int size, t_bench *bench)
 {
 	int	i;
 
@@ -45,8 +45,7 @@ static void	sort_bit(t_stack **a, t_stack **b, int bit, int size)
 		i++;
 	}
 	while (*b)
-		// pa
-	;
+		pa(a, b, bench);
 }
 
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
@@ -55,7 +54,6 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	int	bits;
 	int	i;
 
-	bench->algo = "Adaptive / O(nlogn)";
 	size = stack_size(*a);
 	if (size <= 1)
 		return ;
@@ -63,7 +61,7 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	i = 0;
 	while (i < bits)
 	{
-		sort_bit(a, b, i, size);
+		sort_bit(a, b, i, size, bench);
 		i++;
 	}
 }

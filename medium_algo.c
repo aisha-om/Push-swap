@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   medium_algo.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/25 16:45:58 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 00:37:00 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   medium_algo.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 16:45:58 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/02 14:08:49 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,6 @@ void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
 	int	low;
 	int	count;
 
-	bench->algo = "Adaptive / O(n√n)";
 	if (n <= 1)
 		return ;
 	size = chunk_size(n);

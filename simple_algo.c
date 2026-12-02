@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   simple_algo.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/23 21:24:21 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 00:36:25 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   simple_algo.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/02 14:09:06 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 	t_stack	*min;
 	int		size;
 
-	bench->algo = "Adaptive / (O(n²))";
 	if (!a || !*a || !b)
 		return ;
 	size = stack_size(*a);
