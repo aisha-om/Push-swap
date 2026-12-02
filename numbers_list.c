@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 14:09:26 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/01 13:47:41 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:53:20 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,15 +41,16 @@ void	*in_lst(int num, t_stack **lst)
 	return (lst);
 }
 
-int	parse_num(char *arg, int *j, int *num)
+static int	parse_num(char *arg, int *j, long *num)
 {
 	int	s;
 
 	s = 1;
-	if (arg[*j] == '-')
+	if (arg[*j] == '-' || arg[*j] == '+')
 	{
 		(*j)++;
-		s = -1;
+		if(arg[*j] == '-')
+			s = -1;
 	}
 	while (arg[*j] && arg[*j] != ' ')
 	{
@@ -59,14 +60,16 @@ int	parse_num(char *arg, int *j, int *num)
 		(*j)++;
 	}
 	*num *= s;
+	if (*num > 2147483647 || *num < -2147483648)
+		return (-1);	
 	return (0);
 }
 
 int	get_nums(char **n, t_stack **lst)
 {
-	int	j;
-	int	i;
-	int	num;
+	int		j;
+	int		i;
+	long	num;
 
 	i = 0;
 	j = 0;
