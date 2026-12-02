@@ -28,15 +28,13 @@ static void	dispatch_terminal(char type, t_stack **a, t_stack **b)
 static void	dispatch_bench(char type, t_stack **a, t_stack **b)
 {
 	t_bench	bench;
-	float	disorder;
 
 	ft_bzero(&bench, sizeof(t_bench));
-	disorder = compute_disorder(a);
-	bench.disorder = disorder;
+	bench.disorder = compute_disorder(a);
 	if (type == 'a')
 	{
 		bench.algo = "Adaptive / (O(n²))";
-		adaptive_sort(a, b, &bench, disorder);
+		adaptive_sort(a, b, &bench, bench.disorder);
 	}
 	else if (type == 'c')
 	{
