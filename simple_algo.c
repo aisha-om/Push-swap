@@ -3,14 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   simple_algo.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/02 14:09:06 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:47:34 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	sort_three(t_stack **a, t_bench *bench)
+{
+	int	first;
+	int	second;
+	int	third;
+
+	if (!a || stack_size(*a) != 3)
+		return ;
+	first = (*a)->value;
+	second = (*a)->next->value;
+	third = (*a)->next->next->value;
+	if (first > second && first > third)
+		ra(a, bench);
+	else if (second > first && second > third)
+		rra(a, bench);
+	if ((*a)->value > (*a)->next->value)
+		sa(a, bench);
+}
 
 static t_stack	*find_min(t_stack *a)
 {
@@ -19,9 +38,10 @@ static t_stack	*find_min(t_stack *a)
 	if (!a)
 		return (NULL);
 	min = a;
+	a = a->next;
 	while (a)
 	{
-		if (a->index < min->index)
+		if (a->value < min->value)
 			min = a;
 		a = a->next;
 	}
@@ -56,8 +76,7 @@ static void	move_min(t_stack **a, int pos, t_bench *bench)
 	{
 		moves = size - pos;
 		while (moves-- > 0)
-			//rra(a, bench);
-		;
+			rra(a, bench);
 	}
 }
 
@@ -68,17 +87,22 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 
 	if (!a || !*a || !b)
 		return ;
-	size = stack_size(*a);
-	if (size <= 1 || stack_sorted(*a))
+	if (stack_sorted(*a))
 		return ;
-	while (stack_size(*a) > 2)
+	size = stack_size(*a);
+	if (size == 2)
+	{
+		sa(a, bench);
+		return ;
+	}
+	while (size > 3)
 	{
 		min = find_min(*a);
 		move_min(a, min_position(*a, min), bench);
 		pb(a, b, bench);
+		size--;
 	}
-	if ((*a)->next && (*a)->index > (*a)->next->index)
-		sa(a, bench);
+	sort_three(a, bench);
 	while (*b)
 		pa(a, b, bench);
 }
