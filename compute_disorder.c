@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   compute_disorder.c                                :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/25 10:54:53 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/25 11:06:49 by  aabufarw       ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   compute_disorder.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 10:54:53 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/02 13:18:55 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ float	compute_disorder(t_stack **stack_a)
 		while (compare)
 		{
 			total_pairs++;
-			if (current->index > compare->index)
+			if (current->value > compare->value)
 				mistakes++;
 			compare = compare->next;
 		}
