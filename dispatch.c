@@ -13,56 +13,54 @@
 #include "push_swap.h"
 /* those are suggestion in how to dispatch algoes it use the old adaptive */
 
-static void	dispatch_terminal(char type, t_stack **a)
+static void	dispatch_terminal(char type, t_stack **a, t_stack **b)
 {
-	t_stack	*b;
-
-	b = NULL;
 	if (type == 'a')
-		adaptive_sort(a, &b, NULL);
+		adaptive_sort(a, b, NULL);
 	else if (type == 'c')
-		complex_sort(a, &b, NULL);
+		complex_sort(a, b, NULL);
 	else if (type == 'm')
-		medium_sort(a, &b, stack_size(*a), NULL);
+		medium_sort(a, b, stack_size(*a), NULL);
 	else if (type == 's')
-		simple_sort(a, &b, NULL);
+		simple_sort(a, b, NULL);
 }
 
-static void	dispatch_bench(char type, t_stack **a)
+static void	dispatch_bench(char type, t_stack **a, t_stack **b)
 {
 	t_bench	bench;
-	t_stack	*b;
-
-	b = NULL;
 	ft_bzero(&bench, sizeof(t_bench));
 	if (type == 'a')
 	{
 		bench.algo = "Adaptive / (O(n²))";
-		adaptive_sort(a, &b, &bench);
+		adaptive_sort(a, b, &bench);
 	}
 	else if (type == 'c')
 	{
 		bench.algo = "Complex / O(n log n)";
-		complex_sort(a, &b, &bench);
+		complex_sort(a, b, &bench);
 	}
 	else if (type == 'm')
 	{
 		bench.algo = "Medium / O(n√n) )";
-		medium_sort(a, &b, stack_size(*a), &bench);
+		medium_sort(a, b, stack_size(*a), &bench);
 	}
 	else if (type == 's')
 	{
 		bench.algo = "Simple / O(n²)";
-		simple_sort(a, &b, &bench);
+		simple_sort(a, b, &bench);
 	}
 	output(&bench);
 }
 
 void	dispatch(int bench, char type, t_stack **nums)
 {
+	t_stack	*b;
+
+	b = NULL;
 	if (bench)
-		dispatch_bench(type, nums);
+		dispatch_bench(type, nums, &b);
 	else
-		dispatch_terminal(type, nums);
+		dispatch_terminal(type, nums, &b);
 	ft_lstclear(nums);
+	ft_lstclear(&b);
 }

@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:01:53 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/01 17:12:23 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:57:21 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ static void reverse_rotate(t_stack **r)
         first->prev = last;
         last->prev = NULL;
         last->next = first;
+        *r = last;
     }
 }
 void    rra(t_stack **a, t_bench *bench)
