@@ -24,6 +24,7 @@ typedef struct s_list
 }	t_list;
 
 int		ft_printf(const char *input, ...);
+int		ft_printf_err(const char *input, ...);
 size_t	ft_strlen(const char *str);
 char	*ft_strchr(const char *str, int c);
 void	ft_putunbr_fd(unsigned int n, int fd, size_t *ret);

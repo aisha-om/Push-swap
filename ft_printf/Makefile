@@ -2,6 +2,7 @@ NAME = libftprintf.a
 
 
 SRCS =	ft_printf.c\
+		ft_printf_err.c\
 		ft_putchar_fd.c\
 		ft_puthex.c\
 		ft_putnbr_fd.c\

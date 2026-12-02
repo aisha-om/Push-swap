@@ -27,16 +27,12 @@ int	stack_size(t_stack *stack)
 	return (count);
 }
 
-void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench)
+void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 {
 	int		size;
-	float	disorder;
 
 	size = stack_size(*a);
-	disorder = compute_disorder(a);
-	if (bench)
-		bench->disorder = disorder;
-	if (size <= 1 || disorder == 0.0f)// isn't the same as sorted stack?! so I removed this:stack_sorted(*a)
+	if (size <= 1 || disorder == 0.0f)
 		return ;
 	if (disorder < 0.2f)
 	{

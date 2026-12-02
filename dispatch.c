@@ -16,7 +16,7 @@
 static void	dispatch_terminal(char type, t_stack **a, t_stack **b)
 {
 	if (type == 'a')
-		adaptive_sort(a, b, NULL);
+		adaptive_sort(a, b, NULL, compute_disorder(a));
 	else if (type == 'c')
 		complex_sort(a, b, NULL);
 	else if (type == 'm')
@@ -28,11 +28,15 @@ static void	dispatch_terminal(char type, t_stack **a, t_stack **b)
 static void	dispatch_bench(char type, t_stack **a, t_stack **b)
 {
 	t_bench	bench;
+	float	disorder;
+
 	ft_bzero(&bench, sizeof(t_bench));
+	disorder = compute_disorder(a);
+	bench.disorder = disorder;
 	if (type == 'a')
 	{
 		bench.algo = "Adaptive / (O(n²))";
-		adaptive_sort(a, b, &bench);
+		adaptive_sort(a, b, &bench, disorder);
 	}
 	else if (type == 'c')
 	{
