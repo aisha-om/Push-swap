@@ -35,25 +35,38 @@ void	sa(t_stack **a, t_bench *bench)
 {
 	if (!swap(a))
 		return ;
-	ft_printf("ss\n");
-	bench->sa++;
-	bench->total++;
+	if (bench)
+    {
+		bench->sa++;
+		bench->total++;
+    }
+    else
+        ft_printf("sa\n");
 }
 
 void	sb(t_stack **b, t_bench *bench)
 {
 	if (!swap(b))
 		return ;
-	ft_printf("sb\n");
-	bench->sb++;
-	bench->total++;
+	if (bench)
+    {
+		bench->sb++;
+		bench->total++;
+    }
+    else
+		t_printf("sb\n");
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (!swap(a) && !swap(b))
 		return ;
-	ft_printf("ss\n");
-	bench->ss++;
-	bench->total++;
+		
+	if (bench)
+    {
+		bench->ss++;
+		bench->total++;
+    }
+    else
+		ft_printf("ss\n");
 }

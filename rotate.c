@@ -35,25 +35,37 @@ void	ra(t_stack **a, t_bench *bench)
 {
 	if (!rotate(a))
 		return ;
-	ft_printf("ra\n");
-	bench->ra++;
-	bench->total++;
+	 if (bench)
+    {
+		bench->ra++;
+		bench->total++;
+    }
+    else
+        ft_printf("ra\n");
 }
 
 void	rb(t_stack **b, t_bench *bench)
 {
 	if (!rotate(b))
 		return ;
-	ft_printf("rb\n");
-	bench->rb++;
-	bench->total++;
+	if (bench)
+    {
+		bench->rb++;
+		bench->total++;
+    }
+    else
+        ft_printf("rb\n");
 }
 
 void	rr(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (!rotate(a) && !rotate(b))
 		return ;
-	ft_printf("rr\n");
-	bench->rr++;
-	bench->total++;
+	if (bench)
+    {
+		bench->rr++;
+		bench->total++;
+    }
+    else
+        ft_printf("rr\n");
 }
