@@ -54,7 +54,7 @@ void	sb(t_stack **b, t_bench *bench)
 		bench->total++;
     }
     else
-		t_printf("sb\n");
+		ft_printf("sb\n");
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
