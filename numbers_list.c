@@ -44,8 +44,10 @@ void	*in_lst(int num, t_stack **lst)
 static int	parse_num(char *arg, int *j, long *num)
 {
 	int	s;
+	int is_num;
 
 	s = 1;
+	is_num = *j;
 	if (arg[*j] == '-' || arg[*j] == '+')
 	{
 		(*j)++;
@@ -58,9 +60,10 @@ static int	parse_num(char *arg, int *j, long *num)
 			return (-1);
 		*num = *num * 10 + (arg[*j] - '0');
 		(*j)++;
+		is_num = 1;
 	}
 	*num *= s;
-	if (*num > 2147483647 || *num < -2147483648)
+	if (*num > 2147483647 || *num < -2147483648 || is_num == 0)
 		return (-1);	
 	return (0);
 }
