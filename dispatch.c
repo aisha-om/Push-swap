@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 14:07:00 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/03 20:51:04 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 21:38:16 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static void	dispatch_bench(char type, t_stack **a, t_stack **b)
 	}
 	else if (type == 'm')
 	{
-		bench.algo = "Medium / O(n√n) )";
+		bench.algo = "Medium / O(n√n))";
 		medium_sort(a, b, stack_size(*a), &bench);
 	}
 	else if (type == 's')
