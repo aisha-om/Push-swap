@@ -40,8 +40,7 @@ void    rra(t_stack **a, t_bench *bench)
         bench->rra++;
         bench->total++;
     }
-    else
-        ft_printf("rra\n");
+    ft_printf("rra\n");
 }
 
 void    rrb(t_stack **b, t_bench *bench)
@@ -52,8 +51,7 @@ void    rrb(t_stack **b, t_bench *bench)
         bench->rrb++;
         bench->total++;
     }
-    else
-        ft_printf("rrb\n");
+    ft_printf("rrb\n");
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
@@ -65,6 +63,5 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench)
         bench->rrr++;
         bench->total++;
     }
-    else
-        ft_printf("rrr\n");
+    ft_printf("rrr\n");
 }

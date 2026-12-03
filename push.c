@@ -36,8 +36,7 @@ void	pa(t_stack **a, t_stack **b, t_bench *bench)
 		bench->pa++;
 		bench->total++;
 	}
-	else
-		ft_printf("pa\n");
+	ft_printf("pa\n");
 }
 
 void	pb(t_stack **a, t_stack **b, t_bench *bench)
@@ -48,6 +47,5 @@ void	pb(t_stack **a, t_stack **b, t_bench *bench)
 		bench->pb++;
 		bench->total++;
 	}
-	else
-		ft_printf("pb\n");
+	ft_printf("pb\n");
 }

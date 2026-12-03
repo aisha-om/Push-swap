@@ -40,8 +40,7 @@ void	sa(t_stack **a, t_bench *bench)
 		bench->sa++;
 		bench->total++;
     }
-    else
-        ft_printf("sa\n");
+    ft_printf("sa\n");
 }
 
 void	sb(t_stack **b, t_bench *bench)
@@ -53,8 +52,7 @@ void	sb(t_stack **b, t_bench *bench)
 		bench->sb++;
 		bench->total++;
     }
-    else
-		ft_printf("sb\n");
+    ft_printf("sb\n");
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
@@ -67,6 +65,5 @@ void	ss(t_stack **a, t_stack **b, t_bench *bench)
 		bench->ss++;
 		bench->total++;
     }
-    else
-		ft_printf("ss\n");
+    ft_printf("ss\n");
 }
