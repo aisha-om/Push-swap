@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*   ft_printf_err.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aabufarw <aabufarw@student.42.fr>          +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 22:38:57 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/11/03 14:22:31 by aabufarw         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:06:34 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
 
 static void	ft_format_err(t_list *st, const char *ip)
 {

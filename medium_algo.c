@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 16:45:58 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/03 23:02:35 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/04 00:07:14 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,7 @@ static int	chunk_size(int n)
 	return (size);
 }
 
-static void push_chunk(t_stack * *a, t_stack * *b,
-	int	high, t_bench *bench)
+static void	push_chunk(t_stack **a, t_stack **b, int high, t_bench *bench)
 {
 	int	low;
 	int	mid;
@@ -61,8 +60,7 @@ static int	find_position(t_stack *stack, int index)
 	return (-1);
 }
 
-static void move_to_top(t_stack * *b, int pos,
-	int	len, t_bench *bench)
+static void	move_to_top(t_stack **b, int pos, int len, t_bench *bench)
 {
 	if (pos <= len / 2)
 	{

@@ -74,6 +74,25 @@ ARG=$(shuf -i 1-1000 -n 100 | tr '\n' ' '); ./push_swap $ARG | wc -l
 # Verify sorting correctness with the provided 42 checker binary
 ARG=$(shuf -i 1-1000 -n 500 | tr '\n' ' '); ./push_swap $ARG | ./checker_linux $ARG
 
+```sh
+ARG="4 67 3 87 23"
+./push_swap $ARG | ./checker_linux $ARG
+```
+
+The checker should return `OK`.
+
+To save benchmark statistics separately while checking the operations:
+
+```sh
+./push_swap --bench --adaptive $ARG 2> bench.txt | ./checker_linux $ARG
+cat bench.txt
+```
+
+To test 500 unique random numbers on Linux:
+
+```sh
+ARG=$(shuf -i 0-9999 -n 500)
+./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
 ```
 
 ## Technical Choices & Algorithms
@@ -128,14 +147,14 @@ $$
 
    * **Justification:** Guarantees predictable $O(n \log n)$ scaling without worst-case quadratic degradation on large, heavily disordered inputs.
 
+
 ## Contributions & Team Collaboration
 
-Development was tracked in GitHub across pushed to `main` by both Git contributors (`<aabufarw>` and `<reabdall>`):
+This project was developed collaboratively by both team members. We worked together on understanding the project requirements, designing the program structure, implementing and optimizing the sorting algorithms, and testing the program.
 
-* **`<aabufarw>` :**
+Both members contributed to debugging, improving performance, managing memory, and ensuring compliance with the 42 Norm. We regularly reviewed each other's code, discussed technical decisions, and shared responsibility for the final implementation.
 
-
-* **`<reabdall>` :**
+Through this collaboration, we improved our understanding of sorting algorithms, algorithmic complexity, linked lists, memory management, problem-solving, and teamwork.
 
 
 ## Resources

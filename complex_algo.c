@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 17:09:35 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/03 23:05:52 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/04 00:10:43 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ static int	get_max_bits(t_stack *a)
 	return (max_bits);
 }
 
-static void radix_pass(t_stack * *a, t_stack * *b,
-	int	bit, t_bench *bench)
+static void	radix_pass(t_stack **a, t_stack **b, int bit, t_bench *bench)
 {
 	int	size;
 

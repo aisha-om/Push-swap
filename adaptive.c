@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 12:09:29 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/03 23:15:03 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/04 00:11:47 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,6 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 		complex_sort(a, b, bench);
 	}
 }
-
-#include "push_swap.h"
 
 void	sort_small(t_stack **a, t_stack **b, t_bench *bench)
 {
