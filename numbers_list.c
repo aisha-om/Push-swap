@@ -50,9 +50,9 @@ static int	parse_num(char *arg, int *j, long *num)
 	is_num = 0;
 	if (arg[*j] == '-' || arg[*j] == '+')
 	{
-		(*j)++;
 		if(arg[*j] == '-')
 			s = -1;
+		(*j)++;
 	}
 	while (arg[*j] && arg[*j] != ' ')
 	{
