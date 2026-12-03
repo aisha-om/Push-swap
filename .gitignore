@@ -2,3 +2,6 @@
 checker_linux
 Push_Swap-Tester 
 *.txt
+push_swap_tester.py
+tester.sh
+push_swap

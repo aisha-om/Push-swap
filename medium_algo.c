@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   medium_algo.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/25 16:45:58 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/03 21:03:28 by  aabufarw        ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   medium_algo.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/25 16:45:58 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/03 23:02:35 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,15 +82,18 @@ static void move_to_top(t_stack * *b, int pos,
 	}
 }
 
-void medium_sort(t_stack * *a, t_stack * *b,
-	int	n, t_bench *bench)
+void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
 {
 	int	size;
 	int	high;
-	int	pos;
 
-	if (!a || !*a || !b)
+	if (!a || !*a || !b || n < 2 || stack_sorted(*a))
 		return ;
+	if (n <= 5)
+	{
+		sort_small(a, b, bench);
+		return ;
+	}
 	size = chunk_size(n);
 	high = size;
 	while (*a)
@@ -102,10 +105,7 @@ void medium_sort(t_stack * *a, t_stack * *b,
 	}
 	while (n > 0)
 	{
-		pos = find_position(*b, n - 1);
-		if (pos == -1)
-			return ;
-		move_to_top(b, pos, n, bench);
+		move_to_top(b, find_position(*b, n - 1), n, bench);
 		pa(a, b, bench);
 		n--;
 	}

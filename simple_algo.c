@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   simple_algo.c                                      :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/03 21:02:00 by  aabufarw        ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   simple_algo.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/23 21:24:21 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/03 23:01:48 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,11 +85,12 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 	t_stack	*min;
 	int		size;
 
+	if (!a || !*a || !b || stack_sorted(*a))
+		return ;
 	size = stack_size(*a);
 	if (size == 2)
 	{
-		if ((*a)->value > (*a)->next->value)
-			sa(a, bench);
+		sa(a, bench);
 		return ;
 	}
 	while (size > 3)

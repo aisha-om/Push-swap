@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 12:09:29 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/03 20:53:05 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 23:15:03 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,6 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 	int	size;
 
 	size = stack_size(*a);
-	if (size <= 1 || disorder == 0.0f)
-		return ;
 	if (disorder < 0.2f)
 	{
 		if (bench)
@@ -61,21 +59,12 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 	}
 }
 
-void	sort_three(t_stack **a, t_bench *bench)
-{
-	int	first;
-	int	second;
-	int	third;
+#include "push_swap.h"
 
-	if (!a || stack_size(*a) != 3)
+void	sort_small(t_stack **a, t_stack **b, t_bench *bench)
+{
+	if (!a || !*a || !b)
 		return ;
-	first = (*a)->value;
-	second = (*a)->next->value;
-	third = (*a)->next->next->value;
-	if (first > second && first > third)
-		ra(a, bench);
-	else if (second > first && second > third)
-		rra(a, bench);
-	if ((*a)->value > (*a)->next->value)
-		sa(a, bench);
+	if (stack_size(*a) <= 5)
+		simple_sort(a, b, bench);
 }
