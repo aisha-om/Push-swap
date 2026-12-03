@@ -6,36 +6,45 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/25 12:09:29 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/12/01 00:54:44 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 20:53:05 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	stack_size(t_stack *stack)
+void	assign_indices(t_stack *a)
 {
-	int		count;
-	t_stack	*current;
+	t_stack	*cur;
+	t_stack	*cmp;
+	int		rank;
 
-	count = 0;
-	current = stack;
-	while (current)
+	cur = a;
+	while (cur)
 	{
-		count++;
-		current = current->next;
+		rank = 0;
+		cmp = a;
+		while (cmp)
+		{
+			if (cmp->value < cur->value)
+				rank++;
+			cmp = cmp->next;
+		}
+		cur->index = rank;
+		cur = cur->next;
 	}
-	return (count);
 }
 
 void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 {
-	int		size;
+	int	size;
 
 	size = stack_size(*a);
 	if (size <= 1 || disorder == 0.0f)
 		return ;
 	if (disorder < 0.2f)
 	{
+		if (bench)
+			bench->algo = "Adaptive / O(n²)";
 		simple_sort(a, b, bench);
 	}
 	else if (disorder < 0.5f)
@@ -50,4 +59,23 @@ void	adaptive_sort(t_stack **a, t_stack **b, t_bench *bench, float disorder)
 			bench->algo = "Adaptive / O(nlogn)";
 		complex_sort(a, b, bench);
 	}
+}
+
+void	sort_three(t_stack **a, t_bench *bench)
+{
+	int	first;
+	int	second;
+	int	third;
+
+	if (!a || stack_size(*a) != 3)
+		return ;
+	first = (*a)->value;
+	second = (*a)->next->value;
+	third = (*a)->next->next->value;
+	if (first > second && first > third)
+		ra(a, bench);
+	else if (second > first && second > third)
+		rra(a, bench);
+	if ((*a)->value > (*a)->next->value)
+		sa(a, bench);
 }

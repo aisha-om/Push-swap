@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 21:24:21 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/02 14:47:34 by  aabufarw        ###   ########.fr       */
+/*   Updated: 2026/12/03 21:02:00 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,14 +85,11 @@ void	simple_sort(t_stack **a, t_stack **b, t_bench *bench)
 	t_stack	*min;
 	int		size;
 
-	if (!a || !*a || !b)
-		return ;
-	if (stack_sorted(*a))
-		return ;
 	size = stack_size(*a);
 	if (size == 2)
 	{
-		sa(a, bench);
+		if ((*a)->value > (*a)->next->value)
+			sa(a, bench);
 		return ;
 	}
 	while (size > 3)

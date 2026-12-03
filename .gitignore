@@ -1,2 +1,4 @@
 *.o
-numbers_list.c
+checker_linux
+Push_Swap-Tester 
+*.txt

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   numbers_list.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 14:09:26 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/02 12:53:20 by reabdall         ###   ########.fr       */
+/*   Created: 2026/11/29 14:09:26 by  aabufarw         #+#    #+#             */
+/*   Updated: 2026/12/03 21:09:33 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,8 @@ void	*in_lst(int num, t_stack **lst)
 {
 	t_stack	*new;
 	t_stack	*last;
-	int		index;
 
 	last = *lst;
-	index = 0;
 	if (last)
 	{
 		while (last->next)
@@ -30,9 +28,8 @@ void	*in_lst(int num, t_stack **lst)
 		}
 		if (last->value == num)
 			return (NULL);
-		index = last->index + 1;
 	}
-	new = ft_new_lst(num, index);
+	new = ft_new_lst(num, 0);
 	new->prev = last;
 	if (last)
 		last->next = new;
@@ -44,13 +41,13 @@ void	*in_lst(int num, t_stack **lst)
 static int	parse_num(char *arg, int *j, long *num)
 {
 	int	s;
-	int is_num;
+	int	is_num;
 
 	s = 1;
 	is_num = 0;
 	if (arg[*j] == '-' || arg[*j] == '+')
 	{
-		if(arg[*j] == '-')
+		if (arg[*j] == '-')
 			s = -1;
 		(*j)++;
 	}
@@ -64,7 +61,7 @@ static int	parse_num(char *arg, int *j, long *num)
 	}
 	*num *= s;
 	if (*num > 2147483647 || *num < -2147483648 || is_num == 0)
-		return (-1);	
+		return (-1);
 	return (0);
 }
 

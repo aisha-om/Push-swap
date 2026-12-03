@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 20:55:53 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/01 16:40:42 by reabdall         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/11/23 20:55:53 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/03 17:29:01 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	ft_lstclear(t_stack **lst);
 void	*in_lst(int num, t_stack **lst);
 int		get_nums(char **n, t_stack **lst);
 int		stack_sorted(t_stack *stack);
+void	assign_indices(t_stack *a);
 void	sa(t_stack **a, t_bench *bench);
 void	sb(t_stack **b, t_bench *bench);
 void	ss(t_stack **a, t_stack **b, t_bench *bench);

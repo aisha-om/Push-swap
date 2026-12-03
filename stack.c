@@ -3,14 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 12:35:14 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/01 16:40:19 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:09:23 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include"push_swap.h"
+
+int	stack_size(t_stack *stack)
+{
+	int		count;
+	t_stack	*current;
+
+	count = 0;
+	current = stack;
+	while (current)
+	{
+		count++;
+		current = current->next;
+	}
+	return (count);
+}
 
 t_stack	*ft_new_lst(int value, int i)
 {

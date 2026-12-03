@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium_algo.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*   By:  aabufarw <aabufarw@student.42.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 16:45:58 by  aabufarw         #+#    #+#             */
-/*   Updated: 2026/12/02 14:08:49 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/03 21:03:28 by  aabufarw        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,33 +14,32 @@
 
 static int	chunk_size(int n)
 {
-	int	i;
+	int	size;
 
-	i = 1;
-	while (i <= n / i)
-	{
-		if (i * i == n)
-			return (i);
-		i++;
-	}
-	return (i);
+	size = 1;
+	while (size <= (n - 1) / size)
+		size++;
+	return (size);
 }
 
-static void	push_chunk(t_stack **a, t_stack **b, int low, int size, t_bench *bench)
+static void push_chunk(t_stack * *a, t_stack * *b,
+	int	high, t_bench *bench)
 {
-	int	index;
+	int	low;
+	int	mid;
 	int	count;
 
-	count = 0;
-	while (*a && count < size)
+	low = stack_size(*b);
+	mid = low + (high - low) / 2;
+	count = high - low;
+	while (*a && count > 0)
 	{
-		index = (*a)->index;
-		if (index >= low && index < low + size)
+		if ((*a)->index < high)
 		{
 			pb(a, b, bench);
-			if (index < low + size / 2)
+			if ((*b)->index < mid && (*b)->next)
 				rb(b, bench);
-			count++;
+			count--;
 		}
 		else
 			ra(a, bench);
@@ -52,15 +51,18 @@ static int	find_position(t_stack *stack, int index)
 	int	pos;
 
 	pos = 0;
-	while (stack && stack->index != index)
+	while (stack)
 	{
+		if (stack->index == index)
+			return (pos);
 		stack = stack->next;
 		pos++;
 	}
-	return (pos);
+	return (-1);
 }
 
-static void	move_to_top(t_stack **b, int pos, int len, t_bench *bench)
+static void move_to_top(t_stack * *b, int pos,
+	int	len, t_bench *bench)
 {
 	if (pos <= len / 2)
 	{
@@ -74,33 +76,36 @@ static void	move_to_top(t_stack **b, int pos, int len, t_bench *bench)
 	{
 		while (pos < len)
 		{
-			// Reverse rotate B
+			rrb(b, bench);
 			pos++;
 		}
 	}
 }
 
-void	medium_sort(t_stack **a, t_stack **b, int n, t_bench *bench)
+void medium_sort(t_stack * *a, t_stack * *b,
+	int	n, t_bench *bench)
 {
 	int	size;
-	int	low;
-	int	count;
+	int	high;
+	int	pos;
 
-	if (n <= 1)
+	if (!a || !*a || !b)
 		return ;
 	size = chunk_size(n);
-	low = 0;
-	while (low < n)
+	high = size;
+	while (*a)
 	{
-		count = size;
-		if (low + size > n)
-			count = n - low;
-		push_chunk(a, b, low, count, bench);
-		low += count;
+		if (high > n)
+			high = n;
+		push_chunk(a, b, high, bench);
+		high += size;
 	}
 	while (n > 0)
 	{
-		move_to_top(b, find_position(*b, n - 1), n, bench);
+		pos = find_position(*b, n - 1);
+		if (pos == -1)
+			return ;
+		move_to_top(b, pos, n, bench);
 		pa(a, b, bench);
 		n--;
 	}

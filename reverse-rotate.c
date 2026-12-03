@@ -1,67 +1,68 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   reverse-rotate.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 15:01:53 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/02 15:57:21 by reabdall         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   reverse-rotate.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/01 15:01:53 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/03 21:26:25 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void reverse_rotate(t_stack **r)
+static void	reverse_rotate(t_stack **r)
 {
 	t_stack	*first;
 	t_stack	*last;
-    t_stack	*temp;
-    
-    if (!r || !*r)
+	t_stack	*temp;
+
+	if (!r || !*r)
 		return ;
-    first = *r ;
-    last = ft_lstlast(*r);
-    if (last && first != last)
-    {
-        temp = last->prev;
-        temp->next = NULL;
-        first->prev = last;
-        last->prev = NULL;
-        last->next = first;
-        *r = last;
-    }
-}
-void    rra(t_stack **a, t_bench *bench)
-{
-    reverse_rotate(a);
-    if (bench)
-    {
-        bench->rra++;
-        bench->total++;
-    }
-    ft_printf("rra\n");
+	first = *r;
+	last = ft_lstlast(*r);
+	if (last && first != last)
+	{
+		temp = last->prev;
+		temp->next = NULL;
+		first->prev = last;
+		last->prev = NULL;
+		last->next = first;
+		*r = last;
+	}
 }
 
-void    rrb(t_stack **b, t_bench *bench)
+void	rra(t_stack **a, t_bench *bench)
 {
-    reverse_rotate(b);
-    if (bench)
-    {
-        bench->rrb++;
-        bench->total++;
-    }
-    ft_printf("rrb\n");
+	reverse_rotate(a);
+	if (bench)
+	{
+		bench->rra++;
+		bench->total++;
+	}
+	ft_printf("rra\n");
+}
+
+void	rrb(t_stack **b, t_bench *bench)
+{
+	reverse_rotate(b);
+	if (bench)
+	{
+		bench->rrb++;
+		bench->total++;
+	}
+	ft_printf("rrb\n");
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	reverse_rotate(a); 
-    reverse_rotate(b);
-    if (bench)
-    {
-        bench->rrr++;
-        bench->total++;
-    }
-    ft_printf("rrr\n");
+	reverse_rotate(a);
+	reverse_rotate(b);
+	if (bench)
+	{
+		bench->rrr++;
+		bench->total++;
+	}
+	ft_printf("rrr\n");
 }

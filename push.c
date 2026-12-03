@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:34:39 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 20:11:58 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 21:18:57 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static void	push(t_stack **src, t_stack **dst)
 	if (*src)
 		(*src)->prev = NULL;
 	tmp->next = *dst;
+	tmp->prev = NULL;
 	if (*dst)
 		(*dst)->prev = tmp;
 	*dst = tmp;

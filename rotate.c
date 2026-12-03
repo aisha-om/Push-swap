@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 16:54:35 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 17:32:29 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 21:25:25 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,12 @@ void	ra(t_stack **a, t_bench *bench)
 {
 	if (!rotate(a))
 		return ;
-	 if (bench)
-    {
+	if (bench)
+	{
 		bench->ra++;
 		bench->total++;
-    }
-    ft_printf("ra\n");
+	}
+	ft_printf("ra\n");
 }
 
 void	rb(t_stack **b, t_bench *bench)
@@ -48,11 +48,11 @@ void	rb(t_stack **b, t_bench *bench)
 	if (!rotate(b))
 		return ;
 	if (bench)
-    {
+	{
 		bench->rb++;
 		bench->total++;
-    }
-    ft_printf("rb\n");
+	}
+	ft_printf("rb\n");
 }
 
 void	rr(t_stack **a, t_stack **b, t_bench *bench)
@@ -60,9 +60,9 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench)
 	if (!rotate(a) && !rotate(b))
 		return ;
 	if (bench)
-    {
+	{
 		bench->rr++;
 		bench->total++;
-    }
-    ft_printf("rr\n");
+	}
+	ft_printf("rr\n");
 }

@@ -6,7 +6,7 @@
 /*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/11/30 15:44:59 by  aabufarw        #+#    #+#              */
-/*   Updated: 2026/11/30 20:39:59 by  aabufarw       ###   ########.fr        */
+/*   Updated: 2026/12/03 21:25:46 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ void	sa(t_stack **a, t_bench *bench)
 	if (!swap(a))
 		return ;
 	if (bench)
-    {
+	{
 		bench->sa++;
 		bench->total++;
-    }
-    ft_printf("sa\n");
+	}
+	ft_printf("sa\n");
 }
 
 void	sb(t_stack **b, t_bench *bench)
@@ -48,22 +48,21 @@ void	sb(t_stack **b, t_bench *bench)
 	if (!swap(b))
 		return ;
 	if (bench)
-    {
+	{
 		bench->sb++;
 		bench->total++;
-    }
-    ft_printf("sb\n");
+	}
+	ft_printf("sb\n");
 }
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
 	if (!swap(a) && !swap(b))
 		return ;
-		
 	if (bench)
-    {
+	{
 		bench->ss++;
 		bench->total++;
-    }
-    ft_printf("ss\n");
+	}
+	ft_printf("ss\n");
 }

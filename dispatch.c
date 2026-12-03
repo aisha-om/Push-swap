@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   dispatch.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:07:00 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/01 16:33:30 by reabdall         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   dispatch.c                                        :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By:  aabufarw <aabufarw@student.42.fr>        #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/01 14:07:00 by  aabufarw        #+#    #+#              */
+/*   Updated: 2026/12/03 20:51:04 by  aabufarw       ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,13 @@ static void	dispatch_bench(char type, t_stack **a, t_stack **b)
 void	dispatch(int bench, char type, t_stack **nums)
 {
 	t_stack	*b;
+	size_t	size;
 
 	b = NULL;
+	assign_indices(*nums);
+	size = stack_size(*nums);
+	if (size <= 1 || stack_sorted(*nums) == 1 || !nums || !*nums)
+		return ;
 	if (bench)
 		dispatch_bench(type, nums, &b);
 	else
