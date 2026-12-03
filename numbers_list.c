@@ -47,7 +47,7 @@ static int	parse_num(char *arg, int *j, long *num)
 	int is_num;
 
 	s = 1;
-	is_num = *j;
+	is_num = 0;
 	if (arg[*j] == '-' || arg[*j] == '+')
 	{
 		(*j)++;
