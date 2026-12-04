@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-/* those are suggestion in how to dispatch algoes it use the old adaptive */
 
 static void	dispatch_terminal(char type, t_stack **a, t_stack **b)
 {
