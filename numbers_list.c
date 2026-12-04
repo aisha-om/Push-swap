@@ -93,6 +93,8 @@ int	get_nums(char **n, t_stack **lst)
 			j++;
 		if (parse_num(n[i], &j, &num) == -1 || !in_lst(num, lst))
 			return (-1);
+		while (n[i][j] == ' ')
+			j++;
 		if (n[i][j] == '\0')
 		{
 			i++;
