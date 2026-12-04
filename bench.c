@@ -28,6 +28,7 @@ void	output(t_bench *bench)
 	ft_printf_err("[bench] total_ops:  %d\n", bench->total);
 	ft_printf_err("[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		bench->sa, bench->sb, bench->ss, bench->pa, bench->pb);
-	ft_printf_err("[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n",
-		bench->ra, bench->rb, bench->rr, bench->rra, bench->rrb, bench->rrr);
+	ft_printf_err("[bench] ra:  %d  rb:  %d  ", bench->ra, bench->rb);
+	ft_printf_err("rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n",
+		bench->rr, bench->rra, bench->rrb, bench->rrr);
 }

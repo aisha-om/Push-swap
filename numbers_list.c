@@ -53,7 +53,7 @@ static int	parse_num(char *arg, int *j, long *num)
 	}
 	while (arg[*j] && arg[*j] != ' ')
 	{
-		if (arg[*j] < '0' || arg[*j] > '9')
+		if (arg[*j] < '0' || arg[*j] > '9' || *num > 2147483648)
 			return (-1);
 		*num = *num * 10 + (arg[*j] - '0');
 		(*j)++;

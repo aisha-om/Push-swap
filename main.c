@@ -43,16 +43,6 @@ char	check_flag(char **argv, int *i, int *bench)
 	}
 	return (ch);
 }
-/* this function to test lst work*/
-
-// void	print_nums(t_stack *lst)
-// {
-// 	while (lst)
-// 	{
-// 		ft_printf("%d (index: %d)\n", lst->value, lst->index);
-// 		lst = lst->next;
-// 	}
-// }
 
 int	main(int argc, char *argv[])
 {
