@@ -9,7 +9,7 @@ SRCS	= stack.c libft.c\
 		  reverse-rotate.c\
           simple_algo.c\
           compute_disorder.c\
-		  complex_algo.c\
+		  modcomplex.c\
 		  medium_algo.c\
 		  adaptive.c\
 		  bench.c\
