@@ -147,7 +147,7 @@ $$
 This project was developed collaboratively by both team members. We worked together on understanding the project requirements, designing the program structure, implementing and optimizing the sorting algorithms, and testing the program.
 
 `<aabufarw>` did simple and medium algo , stack funcs, operation swap, push , rotate and  makefile and readme / testing .
-`<reabdall>` did complex algo , data parsing and flags , operation reverse rotate  
+`<reabdall>` did complex algo , data parsing and flags , operation reverse rotate , error handling. 
 
 
 ## Resources
