@@ -139,22 +139,15 @@ $$
 
    * **Justification:** Partitioning into $\approx \sqrt{n}$ chunks and pre-splitting each chunk around its midpoint significantly reduces rotation overhead on medium-sized datasets compared to pure $O(n^2)$ scanning.
 
-3. **Complex Strategy — Binary Radix Sort (**$O(n \log n)$**):**
-
-   * Operates bitwise on the normalized non-negative indices from the Least Significant Bit (LSB) to the Most Significant Bit (MSB).
-
-   * For each bit position, iterates through `stack_a`: elements with a `0` bit are pushed to `stack_b` (`pb`), while elements with a `1` bit stay in `stack_a` via `ra`. After scanning all elements, everything in `stack_b` is pushed back to `stack_a` (`pa`).
-
-   * **Justification:** Guarantees predictable $O(n \log n)$ scaling without worst-case quadratic degradation on large, heavily disordered inputs.
+3. **Complex Strategy — 
 
 
 ## Contributions & Team Collaboration
 
 This project was developed collaboratively by both team members. We worked together on understanding the project requirements, designing the program structure, implementing and optimizing the sorting algorithms, and testing the program.
 
-Both members contributed to debugging, improving performance, managing memory, and ensuring compliance with the 42 Norm. We regularly reviewed each other's code, discussed technical decisions, and shared responsibility for the final implementation.
-
-Through this collaboration, we improved our understanding of sorting algorithms, algorithmic complexity, linked lists, memory management, problem-solving, and teamwork.
+`<aabufarw>` did simple and medium algo , stack funcs, operation swap, push , rotate and  makefile and readme / testing .
+`<reabdall>` did complex algo , data parsing and flags , operation reverse rotate , error handling. 
 
 
 ## Resources
@@ -166,8 +159,6 @@ Through this collaboration, we improved our understanding of sorting algorithms,
 * **Sorting Algorithms & Complexity:**
 
   * Small-Stack & Selection Optimization — *Push_Swap: The least amount of moves with two stacks*
-
-  * Radix Sort on Two Stacks — *Push_swap Radix Sort Tutorial*
 
   * Chunk Partitioning Strategies — *42 Push_swap Optimization Guide*
 
