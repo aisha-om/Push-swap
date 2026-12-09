@@ -57,8 +57,8 @@ void	sb(t_stack **b, t_bench *bench)
 
 void	ss(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!swap(a) && !swap(b))
-		return ;
+	swap(a);
+	swap(b);
 	if (bench)
 	{
 		bench->ss++;

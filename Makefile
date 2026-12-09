@@ -9,13 +9,13 @@ SRCS	= stack.c libft.c\
 		  reverse-rotate.c\
           simple_algo.c\
           compute_disorder.c\
-		  modcomplex.c\
+		  quick_sort.c\
 		  medium_algo.c\
 		  adaptive.c\
 		  bench.c\
 		  dispatch.c\
 		  main.c
-
+#mod complex_algo
 OBJS	= ${SRCS:%.c=%.o}
 RM		= rm -f
 all: ${NAME}
