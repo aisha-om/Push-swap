@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   quick_sort.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: reabdall <reabdall@student.42amman.com>   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/06 19:09:26 by reabdall         #+#    #+#              */
-/*   Updated: 2026/12/06 19:42:46 by reabdall        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   quick_sort.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 19:09:26 by reabdall          #+#    #+#             */
+/*   Updated: 2026/12/10 15:37:40 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@
 // 	}
 // }
 
-static int  pivot(int min, int max)
+static int	pivot(int min, int max)
 {
-    return (min + (max - min + 1) / 4);
+	return (min + (max - min + 1) / 4);
 }
 
-static int	find_max_pos(t_stack *b ,int index)
+static int	find_max_pos(t_stack *b, int index)
 {
 	int	pos;
 
@@ -34,11 +34,11 @@ static int	find_max_pos(t_stack *b ,int index)
 	while (b)
 	{
 		if (b->index == index)
-            return (pos);
+			return (pos);
 		b = b->next;
 		pos++;
 	}
-    return (-1);
+	return (-1);
 }
 
 static void	move_max_b_to_a(t_stack **a, t_stack **b, t_bench *bench)
@@ -50,8 +50,10 @@ static void	move_max_b_to_a(t_stack **a, t_stack **b, t_bench *bench)
 		return ;
 	size = stack_size(*b);
 	pos = find_max_pos(*b, size - 1);
-    if (pos == -1)
-        return ;
+	if (pos == -1)
+		return ;
+	else if (pos == 1)
+		sb(b, bench);
 	else if (pos <= size / 2)
 	{
 		while (pos-- > 0)
@@ -68,8 +70,8 @@ static void	move_max_b_to_a(t_stack **a, t_stack **b, t_bench *bench)
 
 static void	quick_sort(t_stack **a, t_bench *bench)
 {
-    t_stack *sec;
-    t_stack *thi;
+	t_stack	*sec;
+	t_stack	*thi;
 
 	if (!a || !*a || !(*a)->next || stack_sorted(*a))
 		return ;
@@ -80,7 +82,7 @@ static void	quick_sort(t_stack **a, t_bench *bench)
 	if (sec->next != NULL && !stack_sorted(*a))
 	{
 		thi = sec->next;
-		if (sec->index > thi->index )
+		if (sec->index > thi->index)
 		{
 			ra(a, bench);
 			sa(a, bench);
@@ -90,12 +92,12 @@ static void	quick_sort(t_stack **a, t_bench *bench)
 	}
 }
 
-static void psb(t_stack **a, t_stack **b, int *pushed, t_bench *bench)
+static void	psb(t_stack **a, t_stack **b, int *pushed, t_bench *bench)
 {
 	if (*b && (*a)->index < (*b)->index)
 	{
 		pb(a, b, bench);
-		if ((*a)->index > (*a)->next->index)
+		if ((*a)->next && (*a)->index > (*a)->next->index)
 			ss(a, b, bench);
 		else
 			sb(b, bench);
@@ -104,8 +106,8 @@ static void psb(t_stack **a, t_stack **b, int *pushed, t_bench *bench)
 		pb(a, b, bench);
 	(*pushed)--;
 }
-static void	partition_sort(t_stack **a, t_stack **b, int min, int max,
-		t_bench *bench)
+static void partition_sort(t_stack * *a, t_stack * *b, int min, int max,
+	t_bench	*bench)
 {
 	int	p;
 	int	pushed;
@@ -117,7 +119,7 @@ static void	partition_sort(t_stack **a, t_stack **b, int min, int max,
 	p = pivot(min, max);
 	if (min >= max || p < 1)
 		return ;
-	pushed = p - min ;
+	pushed = p - min;
 	while (size-- > 0 && pushed > 0)
 	{
 		if ((*a)->index < p)
@@ -129,8 +131,8 @@ static void	partition_sort(t_stack **a, t_stack **b, int min, int max,
 		partition_sort(a, b, p, max, bench);
 }
 
-static void	partition_b_to_a(t_stack **a, t_stack **b, int min, int max,
-		t_bench *bench)
+static void partition_b_to_a(t_stack * *a, t_stack * *b, int min, int max,
+	t_bench	*bench)
 {
 	int	size;
 
@@ -144,23 +146,22 @@ static void	partition_b_to_a(t_stack **a, t_stack **b, int min, int max,
 		quick_sort(a, bench);
 		return ;
 	}
-    while (size-- >= 3)
-    {
-        move_max_b_to_a(a, b, bench);
-    }
+	while (size-- >= 3)
+	{
+		move_max_b_to_a(a, b, bench);
+	}
 	partition_b_to_a(a, b, min, size, bench);
 }
 
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 {
-    int size;
+	int	size;
 
-    if (!a || !*a || !b || stack_sorted(*a))
+	if (!a || !*a || !b || stack_sorted(*a))
 		return ;
-    size = stack_size(*a);
-
-    if (!stack_sorted(*a))
-        partition_sort(a, b, 0, size - 1, bench);
-    if (*b)
-        partition_b_to_a(a, b, 0, size - stack_size(*a) - 1 , bench);
+	size = stack_size(*a);
+	if (!stack_sorted(*a))
+		partition_sort(a, b, 0, size - 1, bench);
+	if (*b)
+		partition_b_to_a(a, b, 0, size - stack_size(*a) - 1, bench);
 }
