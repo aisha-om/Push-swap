@@ -6,7 +6,7 @@
 /*   By: reabdall <reabdall@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:09:26 by reabdall          #+#    #+#             */
-/*   Updated: 2026/12/10 15:37:40 by reabdall         ###   ########.fr       */
+/*   Updated: 2026/12/10 16:45:39 by reabdall         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,8 @@ static void	psb(t_stack **a, t_stack **b, int *pushed, t_bench *bench)
 		pb(a, b, bench);
 	(*pushed)--;
 }
-static void partition_sort(t_stack * *a, t_stack * *b, int min, int max,
+
+static void	partition_sort(t_stack **a, t_stack **b, int min, int max,
 	t_bench	*bench)
 {
 	int	p;
@@ -131,12 +132,11 @@ static void partition_sort(t_stack * *a, t_stack * *b, int min, int max,
 		partition_sort(a, b, p, max, bench);
 }
 
-static void partition_b_to_a(t_stack * *a, t_stack * *b, int min, int max,
-	t_bench	*bench)
+static void	partition_b_to_a(t_stack **a, t_stack **b, int min,	t_bench	*bench)
 {
 	int	size;
 
-	if (!b || !*b || min >= max)
+	if (!b || !*b)
 		return ;
 	size = stack_size(*b);
 	if (size <= 3)
@@ -150,7 +150,7 @@ static void partition_b_to_a(t_stack * *a, t_stack * *b, int min, int max,
 	{
 		move_max_b_to_a(a, b, bench);
 	}
-	partition_b_to_a(a, b, min, size, bench);
+	partition_b_to_a(a, b, min, bench);
 }
 
 void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
@@ -163,5 +163,5 @@ void	complex_sort(t_stack **a, t_stack **b, t_bench *bench)
 	if (!stack_sorted(*a))
 		partition_sort(a, b, 0, size - 1, bench);
 	if (*b)
-		partition_b_to_a(a, b, 0, size - stack_size(*a) - 1, bench);
+		partition_b_to_a(a, b, 0, bench);
 }
